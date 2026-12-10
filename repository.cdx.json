@@ -1,0 +1,247 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "kali-packer",
+      "name": "kali-packer"
+    },
+    "properties": [
+      {
+        "name": "kali-packer:input-sha256:http/preseed-desktop.cfg",
+        "value": "a21212f1f7a698300090a1eec22b1ef836d5e70652117854af9a6d9f22219600"
+      },
+      {
+        "name": "kali-packer:input-sha256:http/preseed-mini.cfg",
+        "value": "2b07b81e234df52b09c255e5366c5b147ca6f1358aac0aeab2ca9a46ff227c29"
+      },
+      {
+        "name": "kali-packer:input-sha256:kali-linux-2.0-amd64-desktop.json",
+        "value": "5e59929b47ac7d7dfec81c1ba25a02b0e882a66ed38746e2eabb42f434c1d0ac"
+      },
+      {
+        "name": "kali-packer:input-sha256:kali-linux-2.0-amd64-mini.json",
+        "value": "7a53f14c5862de713ac632c4fd07e3f31129e6fa5e42cd45c3a32eff70383a72"
+      },
+      {
+        "name": "kali-packer:input-sha256:scripts/common/minimize.sh",
+        "value": "8c4e41cfece75d9b30ee914a653e5c5b2aaa48fdc437677f4c53e2dff3d6be7a"
+      },
+      {
+        "name": "kali-packer:input-sha256:scripts/common/sshd.sh",
+        "value": "7714b4497d7b677e6fcf3858054959c9c6ea1434af1e6b1f233997f7684754ee"
+      },
+      {
+        "name": "kali-packer:input-sha256:scripts/common/vagrant.sh",
+        "value": "1affad38c6ceec6bc3e921cb5b09f2a46c49923d0f2b85035076ed355ba90380"
+      },
+      {
+        "name": "kali-packer:input-sha256:scripts/common/vmtools.sh",
+        "value": "cd21015bd0e38b838cf5b68c26d51f1b2d91a2cd5f0e7d595ab1f0bde8030e3a"
+      },
+      {
+        "name": "kali-packer:input-sha256:scripts/kali/cleanup.sh",
+        "value": "702f24c1f50ff18267477ad85c89ba7b1dc7f52284ba56f15a109ae54e9e1e5a"
+      },
+      {
+        "name": "kali-packer:input-sha256:scripts/kali/networking.sh",
+        "value": "3858fe71d2a1297811af745db6c40e081c0fabb64a04cc35e370cbff589ba75e"
+      },
+      {
+        "name": "kali-packer:input-sha256:scripts/kali/sudoers.sh",
+        "value": "389d07af747fd7e8a80ad4afb89806e62c1c3beaad776d67bd7cb9199f4eb1ec"
+      },
+      {
+        "name": "kali-packer:input-sha256:scripts/kali/update.sh",
+        "value": "579332e2e21ab45e869b433281c1e72ea9a8b01396f4ef9529bfd1c79a25162f"
+      },
+      {
+        "name": "kali-packer:unresolved-package-selection",
+        "value": "linux-headers-`uname -r`"
+      },
+      {
+        "name": "kali-packer:unresolved-package-selection",
+        "value": "linux-image-$arch"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "file:virtualbox-guest-additions",
+      "name": "VirtualBox Guest Additions",
+      "description": "Builder-supplied ISO named VBoxGuestAdditions_{{.Version}}.iso",
+      "properties": [
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-desktop.json"
+        },
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-mini.json"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "http://cdimage.kali.org/kali-2.0/kali-linux-mini-2.0-amd64.iso",
+      "name": "kali-linux-mini-2.0-amd64.iso",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "http://cdimage.kali.org/kali-2.0/kali-linux-mini-2.0-amd64.iso"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "5639928a1473b144d16d7ca3b9c71791925da23c"
+        }
+      ],
+      "version": "2.0",
+      "properties": [
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-desktop.json"
+        },
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-mini.json"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "https://raw.githubusercontent.com/mitchellh/vagrant/master/keys/vagrant.pub",
+      "name": "vagrant.pub",
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://raw.githubusercontent.com/mitchellh/vagrant/master/keys/vagrant.pub"
+        }
+      ],
+      "properties": [
+        {
+          "name": "kali-packer:source",
+          "value": "scripts/common/vagrant.sh"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "packer:post-processor:vagrant",
+      "name": "Packer vagrant post-processor",
+      "properties": [
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-desktop.json"
+        },
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-mini.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/kali/build-essential",
+      "name": "build-essential",
+      "purl": "pkg:deb/kali/build-essential",
+      "properties": [
+        {
+          "name": "kali-packer:source",
+          "value": "scripts/kali/update.sh"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/kali/kali-desktop-gnome",
+      "name": "kali-desktop-gnome",
+      "purl": "pkg:deb/kali/kali-desktop-gnome",
+      "properties": [
+        {
+          "name": "kali-packer:source",
+          "value": "http/preseed-desktop.cfg"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/kali/openssh-server",
+      "name": "openssh-server",
+      "purl": "pkg:deb/kali/openssh-server",
+      "properties": [
+        {
+          "name": "kali-packer:source",
+          "value": "http/preseed-desktop.cfg"
+        },
+        {
+          "name": "kali-packer:source",
+          "value": "http/preseed-mini.cfg"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:Packer",
+      "name": "Packer",
+      "properties": [
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-desktop.json"
+        },
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-mini.json"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:QEMU",
+      "name": "QEMU",
+      "properties": [
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-desktop.json"
+        },
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-mini.json"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:VirtualBox",
+      "name": "VirtualBox",
+      "properties": [
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-desktop.json"
+        },
+        {
+          "name": "kali-packer:source",
+          "value": "kali-linux-2.0-amd64-mini.json"
+        }
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "kali-packer"
+      ]
+    }
+  ]
+}
